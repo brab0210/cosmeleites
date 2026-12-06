@@ -17,7 +17,7 @@
     --gold-glow: rgba(198, 164, 92, 0.12);
     --text: #F1EFE9;
     --muted: #99999F;
-    --muted2: #6B6B72;
+    --muted2: #8A8A92;
     --border: rgba(255, 255, 255, 0.07);
     --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.35);
     --shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
@@ -703,7 +703,7 @@ nav.scrolled {
     backdrop-filter: blur(8px);
     border: 1px solid var(--gold-border);
     color: var(--gold-light);
-    font-size: 0.65rem;
+    font-size: 0.7rem;
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -1345,47 +1345,14 @@ textarea {
     box-shadow: 0 8px 28px rgba(198, 164, 92, 0.45);
 }
 
-/* Contextual Tooltip */
+/* Visible hint while the form is incomplete: it sits under the button, so it needs no hover to be seen */
 .btn-tooltip {
-    position: absolute;
-    bottom: calc(100% + 10px);
-    left: 50%;
-    transform: translateX(-50%) translateY(4px);
-    background: var(--card2);
-    border: 1px solid var(--gold-border);
-    color: var(--text);
-    font-size: 0.78rem;
-    padding: 8px 14px;
-    border-radius: var(--radius-sm);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
-    pointer-events: none;
-    opacity: 0;
-    visibility: hidden;
-    white-space: normal;
+    display: block;
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 0.8rem;
+    line-height: 1.5;
     text-align: center;
-    width: max-content;
-    max-width: 90%;
-    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
-    z-index: 20;
-}
-
-.btn-tooltip::after {
-    content: '';
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    transform: translateX(-50%);
-    border: 5px solid transparent;
-    border-top-color: var(--gold-border);
-}
-
-/* Show tooltip ONLY when disabled and hovered/focused */
-.submit-wrap.is-disabled:hover .btn-tooltip,
-.submit-wrap.is-disabled:focus .btn-tooltip,
-.submit-wrap.is-disabled:focus-within .btn-tooltip {
-    opacity: 1;
-    visibility: visible;
-    transform: translateX(-50%) translateY(0);
 }
 
 .form-ok {
